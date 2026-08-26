@@ -12,7 +12,6 @@
 <meta name="apple-mobile-web-app-title" content="암딸의일기장" />
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   html, body, #root { height: 100%; margin: 0; background: #12151A; overscroll-behavior: none; }
@@ -25,11 +24,14 @@
 <body>
 <div id="root"></div>
 
-<script type="text/babel" data-presets="react">
-const { useState, useEffect, useRef, useMemo } = React;
-
+<script>
+const {
+  useState,
+  useEffect,
+  useRef,
+  useMemo
+} = React;
 const STORAGE_KEY = "delivery-tracker-state-v4";
-
 const COLORS = {
   bg: "#12151A",
   surface: "#1B1F27",
@@ -40,59 +42,133 @@ const COLORS = {
   amber: "#F2A93B",
   coupang: "#4C7EFF",
   baemin: "#1ECFC0",
-  minus: "#E5484D",
+  minus: "#E5484D"
 };
 
 // ---- tiny inline icon set (replaces lucide-react so this stays a single file) ----
-const Icon = ({ children, size = 16, ...props }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    {children}
-  </svg>
-);
-const Play = (p) => <Icon {...p}>{p.fill && p.fill !== "none" ? <polygon points="6 3 20 12 6 21 6 3" fill={p.fill} /> : <polygon points="6 3 20 12 6 21 6 3" />}</Icon>;
-const Pause = (p) => <Icon {...p}><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></Icon>;
-const Square = (p) => <Icon {...p}><rect x="4" y="4" width="16" height="16" rx="2" fill={p.fill && p.fill !== "none" ? p.fill : "none"}></rect></Icon>;
-const Plus = (p) => <Icon {...p}><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></Icon>;
-const MinusIcon = (p) => <Icon {...p}><line x1="5" y1="12" x2="19" y2="12"></line></Icon>;
-const X = (p) => <Icon {...p}><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></Icon>;
-const ChevronLeft = (p) => <Icon {...p}><polyline points="15 18 9 12 15 6"></polyline></Icon>;
-const ChevronRight = (p) => <Icon {...p}><polyline points="9 18 15 12 9 6"></polyline></Icon>;
-
-const EMPTY_PLATFORM = { count: 0, amount: 0, mission: 0, minus: 0, ts: null };
-
-const DEFAULT_DATA = {
-  platforms: { 쿠팡: { ...EMPTY_PLATFORM }, 배민: { ...EMPTY_PLATFORM } },
-  timer: { status: "idle", accumulatedSeconds: 0, resumedAt: null, shiftStartedAt: null },
-  sessions: [],
+const Icon = ({
+  children,
+  size = 16,
+  ...props
+}) => /*#__PURE__*/React.createElement("svg", {
+  width: size,
+  height: size,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  ...props
+}, children);
+const Play = p => /*#__PURE__*/React.createElement(Icon, p, p.fill && p.fill !== "none" ? /*#__PURE__*/React.createElement("polygon", {
+  points: "6 3 20 12 6 21 6 3",
+  fill: p.fill
+}) : /*#__PURE__*/React.createElement("polygon", {
+  points: "6 3 20 12 6 21 6 3"
+}));
+const Pause = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("rect", {
+  x: "6",
+  y: "4",
+  width: "4",
+  height: "16"
+}), /*#__PURE__*/React.createElement("rect", {
+  x: "14",
+  y: "4",
+  width: "4",
+  height: "16"
+}));
+const Square = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("rect", {
+  x: "4",
+  y: "4",
+  width: "16",
+  height: "16",
+  rx: "2",
+  fill: p.fill && p.fill !== "none" ? p.fill : "none"
+}));
+const Plus = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("line", {
+  x1: "12",
+  y1: "5",
+  x2: "12",
+  y2: "19"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "5",
+  y1: "12",
+  x2: "19",
+  y2: "12"
+}));
+const MinusIcon = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("line", {
+  x1: "5",
+  y1: "12",
+  x2: "19",
+  y2: "12"
+}));
+const X = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("line", {
+  x1: "18",
+  y1: "6",
+  x2: "6",
+  y2: "18"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "6",
+  y1: "6",
+  x2: "18",
+  y2: "18"
+}));
+const ChevronLeft = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("polyline", {
+  points: "15 18 9 12 15 6"
+}));
+const ChevronRight = p => /*#__PURE__*/React.createElement(Icon, p, /*#__PURE__*/React.createElement("polyline", {
+  points: "9 18 15 12 9 6"
+}));
+const EMPTY_PLATFORM = {
+  count: 0,
+  amount: 0,
+  mission: 0,
+  minus: 0,
+  ts: null
 };
-
-function pad(n) { return String(Math.floor(n)).padStart(2, "0"); }
-
+const DEFAULT_DATA = {
+  platforms: {
+    쿠팡: {
+      ...EMPTY_PLATFORM
+    },
+    배민: {
+      ...EMPTY_PLATFORM
+    }
+  },
+  timer: {
+    status: "idle",
+    accumulatedSeconds: 0,
+    resumedAt: null,
+    shiftStartedAt: null
+  },
+  sessions: []
+};
+function pad(n) {
+  return String(Math.floor(n)).padStart(2, "0");
+}
 function formatDuration(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
   const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
+  const m = Math.floor(s % 3600 / 60);
   const sec = s % 60;
   return `${pad(h)}:${pad(m)}:${pad(sec)}`;
 }
-
 function won(n) {
   const v = Math.round(n || 0);
   return v.toLocaleString("ko-KR") + "원";
 }
-
 function wonFloor100(n) {
   const v = Math.floor((n || 0) / 100) * 100;
   return v.toLocaleString("ko-KR") + "원";
 }
-
 function shortWon(n) {
   const v = Math.round(n || 0);
   return v.toLocaleString("ko-KR");
 }
-
-function net(p) { return p.amount + p.mission - p.minus; }
+function net(p) {
+  return p.amount + p.mission - p.minus;
+}
 
 // business day runs 06:00 -> next day 06:00
 function businessDateKey(ts) {
@@ -103,16 +179,14 @@ function businessDateKey(ts) {
   const day = pad(d.getDate());
   return `${y}-${m}-${day}`;
 }
-
-function ymdKey(y, m, day) { return `${y}-${pad(m + 1)}-${pad(day)}`; }
-
+function ymdKey(y, m, day) {
+  return `${y}-${pad(m + 1)}-${pad(day)}`;
+}
 function businessDateLabel(key) {
   const [y, m, d] = key.split("-");
   return `${Number(m)}월 ${Number(d)}일`;
 }
-
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
-
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -121,32 +195,47 @@ function loadData() {
     return {
       ...DEFAULT_DATA,
       ...parsed,
-      platforms: { ...DEFAULT_DATA.platforms, ...(parsed.platforms || {}) },
-      timer: { ...DEFAULT_DATA.timer, ...(parsed.timer || {}) },
+      platforms: {
+        ...DEFAULT_DATA.platforms,
+        ...(parsed.platforms || {})
+      },
+      timer: {
+        ...DEFAULT_DATA.timer,
+        ...(parsed.timer || {})
+      }
     };
   } catch (e) {
     return DEFAULT_DATA;
   }
 }
-
 function DeliveryTracker() {
   const [data, setData] = useState(loadData);
   const [now, setNow] = useState(Date.now());
   const [activeForm, setActiveForm] = useState(null);
-  const [form, setForm] = useState({ count: "0", amount: "", mission: "", minus: "" });
+  const [form, setForm] = useState({
+    count: "0",
+    amount: "",
+    mission: "",
+    minus: ""
+  });
   const [showMission, setShowMission] = useState(false);
   const [showMinus, setShowMinus] = useState(false);
   const [showEndConfirm, setShowEndConfirm] = useState(false);
   const [showTimeEdit, setShowTimeEdit] = useState(false);
-  const [timeEditForm, setTimeEditForm] = useState({ h: "0", m: "0" });
+  const [timeEditForm, setTimeEditForm] = useState({
+    h: "0",
+    m: "0"
+  });
   const [saveError, setSaveError] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => {
     const d = new Date();
-    return { y: d.getFullYear(), m: d.getMonth() };
+    return {
+      y: d.getFullYear(),
+      m: d.getMonth()
+    };
   });
   const [selectedDateKey, setSelectedDateKey] = useState(null);
   const tickRef = useRef(null);
-
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -155,37 +244,37 @@ function DeliveryTracker() {
       setSaveError(true);
     }
   }, [data]);
-
   useEffect(() => {
     if (data.timer.status === "running") {
       tickRef.current = setInterval(() => setNow(Date.now()), 1000);
       return () => clearInterval(tickRef.current);
     }
   }, [data.timer.status]);
-
-  const elapsedSeconds =
-    data.timer.accumulatedSeconds +
-    (data.timer.status === "running" && data.timer.resumedAt
-      ? (now - data.timer.resumedAt) / 1000
-      : 0);
-
+  const elapsedSeconds = data.timer.accumulatedSeconds + (data.timer.status === "running" && data.timer.resumedAt ? (now - data.timer.resumedAt) / 1000 : 0);
   const coupang = data.platforms["쿠팡"];
   const baemin = data.platforms["배민"];
   const totalNet = net(coupang) + net(baemin);
   const elapsedHours = elapsedSeconds / 3600;
   const hourlyWage = elapsedHours > 0.0003 ? totalNet / elapsedHours : 0;
-
   const byDate = useMemo(() => {
     const map = {};
     for (const s of data.sessions) {
-      const cur =
-        map[s.dateKey] ||
-        (map[s.dateKey] = {
-          totalEarnings: 0,
-          durationSeconds: 0,
-          쿠팡: { count: 0, amount: 0, mission: 0, minus: 0 },
-          배민: { count: 0, amount: 0, mission: 0, minus: 0 },
-        });
+      const cur = map[s.dateKey] || (map[s.dateKey] = {
+        totalEarnings: 0,
+        durationSeconds: 0,
+        쿠팡: {
+          count: 0,
+          amount: 0,
+          mission: 0,
+          minus: 0
+        },
+        배민: {
+          count: 0,
+          amount: 0,
+          mission: 0,
+          minus: 0
+        }
+      });
       cur.totalEarnings += s.totalEarnings;
       cur.durationSeconds += s.durationSeconds;
       for (const plat of ["쿠팡", "배민"]) {
@@ -198,378 +287,861 @@ function DeliveryTracker() {
     }
     return map;
   }, [data.sessions]);
-
   const startTimer = () => {
-    setData((d) => ({
+    setData(d => ({
       ...d,
-      timer: { status: "running", accumulatedSeconds: 0, resumedAt: Date.now(), shiftStartedAt: Date.now() },
+      timer: {
+        status: "running",
+        accumulatedSeconds: 0,
+        resumedAt: Date.now(),
+        shiftStartedAt: Date.now()
+      }
     }));
   };
-
   const pauseTimer = () => {
-    setData((d) => {
+    setData(d => {
       const add = d.timer.resumedAt ? (Date.now() - d.timer.resumedAt) / 1000 : 0;
-      return { ...d, timer: { ...d.timer, status: "paused", accumulatedSeconds: d.timer.accumulatedSeconds + add, resumedAt: null } };
+      return {
+        ...d,
+        timer: {
+          ...d.timer,
+          status: "paused",
+          accumulatedSeconds: d.timer.accumulatedSeconds + add,
+          resumedAt: null
+        }
+      };
     });
   };
-
   const resumeTimer = () => {
-    setData((d) => ({ ...d, timer: { ...d.timer, status: "running", resumedAt: Date.now() } }));
+    setData(d => ({
+      ...d,
+      timer: {
+        ...d.timer,
+        status: "running",
+        resumedAt: Date.now()
+      }
+    }));
   };
-
   const submitTimeEdit = () => {
     const h = Math.max(0, Number(timeEditForm.h) || 0);
     const m = Math.max(0, Number(timeEditForm.m) || 0);
-    setData((d) => {
-      const currentTotal = Math.floor(
-        d.timer.accumulatedSeconds + (d.timer.status === "running" && d.timer.resumedAt ? (Date.now() - d.timer.resumedAt) / 1000 : 0)
-      );
+    setData(d => {
+      const currentTotal = Math.floor(d.timer.accumulatedSeconds + (d.timer.status === "running" && d.timer.resumedAt ? (Date.now() - d.timer.resumedAt) / 1000 : 0));
       const sec = currentTotal % 60;
       const newTotal = h * 3600 + m * 60 + sec;
       const runningDelta = d.timer.status === "running" && d.timer.resumedAt ? (Date.now() - d.timer.resumedAt) / 1000 : 0;
-      return { ...d, timer: { ...d.timer, accumulatedSeconds: Math.max(0, newTotal - runningDelta) } };
+      return {
+        ...d,
+        timer: {
+          ...d.timer,
+          accumulatedSeconds: Math.max(0, newTotal - runningDelta)
+        }
+      };
     });
     setShowTimeEdit(false);
   };
-
   const confirmEndShift = () => {
-    setData((d) => {
+    setData(d => {
       const add = d.timer.status === "running" && d.timer.resumedAt ? (Date.now() - d.timer.resumedAt) / 1000 : 0;
       const finalSeconds = d.timer.accumulatedSeconds + add;
       const totalEarnings = net(d.platforms["쿠팡"]) + net(d.platforms["배민"]);
       const totalCount = d.platforms["쿠팡"].count + d.platforms["배민"].count;
       const dateKey = businessDateKey(d.timer.shiftStartedAt || Date.now());
-      const session = { id: Date.now(), dateKey, durationSeconds: finalSeconds, totalEarnings, totalCount, platforms: d.platforms };
+      const session = {
+        id: Date.now(),
+        dateKey,
+        durationSeconds: finalSeconds,
+        totalEarnings,
+        totalCount,
+        platforms: d.platforms
+      };
       return {
         ...d,
-        platforms: { 쿠팡: { ...EMPTY_PLATFORM }, 배민: { ...EMPTY_PLATFORM } },
+        platforms: {
+          쿠팡: {
+            ...EMPTY_PLATFORM
+          },
+          배민: {
+            ...EMPTY_PLATFORM
+          }
+        },
         sessions: [session, ...d.sessions].slice(0, 400),
-        timer: { status: "idle", accumulatedSeconds: 0, resumedAt: null, shiftStartedAt: null },
+        timer: {
+          status: "idle",
+          accumulatedSeconds: 0,
+          resumedAt: null,
+          shiftStartedAt: null
+        }
       };
     });
     setShowEndConfirm(false);
   };
-
-  const openForm = (platform) => {
+  const openForm = platform => {
     const p = data.platforms[platform];
-    setForm({ count: String(p.count || 0), amount: "", mission: p.mission ? String(p.mission) : "", minus: p.minus ? String(p.minus) : "" });
+    setForm({
+      count: String(p.count || 0),
+      amount: "",
+      mission: p.mission ? String(p.mission) : "",
+      minus: p.minus ? String(p.minus) : ""
+    });
     setShowMission(p.mission > 0);
     setShowMinus(p.minus > 0);
     setActiveForm(platform);
   };
-
-  const closeForm = () => { setActiveForm(null); setShowMission(false); setShowMinus(false); };
-
-  const stepCount = (delta) => {
-    setForm((f) => {
+  const closeForm = () => {
+    setActiveForm(null);
+    setShowMission(false);
+    setShowMinus(false);
+  };
+  const stepCount = delta => {
+    setForm(f => {
       const cur = Number(f.count) || 0;
-      return { ...f, count: String(Math.max(0, cur + delta)) };
+      return {
+        ...f,
+        count: String(Math.max(0, cur + delta))
+      };
     });
   };
-
   const submitEntry = () => {
     const count = Number(form.count) || 0;
     const amount = Number(form.amount) || 0;
     const mission = Number(form.mission) || 0;
     const minus = Number(form.minus) || 0;
-    setData((d) => ({ ...d, platforms: { ...d.platforms, [activeForm]: { count, amount, mission, minus, ts: Date.now() } } }));
+    setData(d => ({
+      ...d,
+      platforms: {
+        ...d.platforms,
+        [activeForm]: {
+          count,
+          amount,
+          mission,
+          minus,
+          ts: Date.now()
+        }
+      }
+    }));
     closeForm();
   };
-
   const statusColor = data.timer.status === "running" ? COLORS.amber : data.timer.status === "paused" ? "#5B6472" : COLORS.border;
   const statusLabel = data.timer.status === "running" ? "근무중" : data.timer.status === "paused" ? "일시정지" : "대기중";
-
   const renderPlatformCard = (platform, accent, accentText) => {
     const p = data.platforms[platform];
     const avg = p.count > 0 ? p.amount / p.count : 0;
-    return (
-      <div key={platform} onClick={() => openForm(platform)} role="button" tabIndex={0}
-           className="rounded-xl p-3 text-left cursor-pointer active:opacity-80"
-           style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-        <div className="mb-2">
-          <span className="text-xs font-bold px-2 py-1 rounded" style={{ background: accent, color: accentText }}>{platform}</span>
-        </div>
-        <div className="grid grid-cols-2 gap-y-1 text-xs font-mono" style={{ color: COLORS.text }}>
-          <span style={{ color: COLORS.muted }}>건수</span>
-          <span className="text-right">{p.count}건</span>
-          <span style={{ color: COLORS.muted }}>금액</span>
-          <span className="text-right">{won(p.amount)}</span>
-          <span style={{ color: COLORS.muted }}>미션</span>
-          <span className="text-right">{won(p.mission)}</span>
-          <span style={{ color: COLORS.muted, borderColor: COLORS.border }} className="pt-1 border-t mt-1">건당 평균</span>
-          <span className="text-right pt-1 mt-1 font-bold" style={{ borderTop: `1px solid ${COLORS.border}`, color: accent }}>{won(avg)}</span>
-        </div>
-      </div>
-    );
+    return /*#__PURE__*/React.createElement("div", {
+      key: platform,
+      onClick: () => openForm(platform),
+      role: "button",
+      tabIndex: 0,
+      className: "rounded-xl p-3 text-left cursor-pointer active:opacity-80",
+      style: {
+        background: COLORS.surface,
+        border: `1px solid ${COLORS.border}`
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "mb-2"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-xs font-bold px-2 py-1 rounded",
+      style: {
+        background: accent,
+        color: accentText
+      }
+    }, platform)), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-2 gap-y-1 text-xs font-mono",
+      style: {
+        color: COLORS.text
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: COLORS.muted
+      }
+    }, "건수"), /*#__PURE__*/React.createElement("span", {
+      className: "text-right"
+    }, p.count, "건"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: COLORS.muted
+      }
+    }, "금액"), /*#__PURE__*/React.createElement("span", {
+      className: "text-right"
+    }, won(p.amount)), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: COLORS.muted
+      }
+    }, "미션"), /*#__PURE__*/React.createElement("span", {
+      className: "text-right"
+    }, won(p.mission)), /*#__PURE__*/React.createElement("span", {
+      style: {
+        color: COLORS.muted,
+        borderColor: COLORS.border
+      },
+      className: "pt-1 border-t mt-1"
+    }, "건당 평균"), /*#__PURE__*/React.createElement("span", {
+      className: "text-right pt-1 mt-1 font-bold",
+      style: {
+        borderTop: `1px solid ${COLORS.border}`,
+        color: accent
+      }
+    }, won(avg))));
   };
-
-  const { y: calY, m: calM } = calendarMonth;
+  const {
+    y: calY,
+    m: calM
+  } = calendarMonth;
   const firstOfMonth = new Date(calY, calM, 1);
   const startOffset = firstOfMonth.getDay();
   const daysInMonth = new Date(calY, calM + 1, 0).getDate();
   const cells = [];
   for (let i = 0; i < startOffset; i++) cells.push(null);
   for (let d = 1; d <= daysInMonth; d++) cells.push(d);
-
-  const goPrevMonth = () => setCalendarMonth(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }));
-  const goNextMonth = () => setCalendarMonth(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }));
-
+  const goPrevMonth = () => setCalendarMonth(({
+    y,
+    m
+  }) => m === 0 ? {
+    y: y - 1,
+    m: 11
+  } : {
+    y,
+    m: m - 1
+  });
+  const goNextMonth = () => setCalendarMonth(({
+    y,
+    m
+  }) => m === 11 ? {
+    y: y + 1,
+    m: 0
+  } : {
+    y,
+    m: m + 1
+  });
   const selectedDay = selectedDateKey ? byDate[selectedDateKey] : null;
-
-  return (
-    <div style={{ background: COLORS.bg, color: COLORS.text, minHeight: "100%" }} className="w-full font-sans p-4 pb-10">
-      <div className="max-w-md mx-auto">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <p style={{ color: COLORS.muted }} className="text-xs tracking-wide uppercase">오늘의 근무</p>
-            <h1 className="text-lg font-bold tracking-tight">암딸의 일기장</h1>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ background: statusColor, boxShadow: data.timer.status === "running" ? `0 0 8px ${COLORS.amber}` : "none" }} />
-            <span style={{ color: COLORS.muted }} className="text-xs">{statusLabel}</span>
-          </div>
-        </div>
-
-        <div className="rounded-2xl p-6 mb-4 text-center" style={{ background: COLORS.surface, border: `1px solid ${statusColor}` }}>
-          <button
-            onClick={() => {
-              const total = Math.floor(elapsedSeconds);
-              setTimeEditForm({ h: String(Math.floor(total / 3600)), m: String(Math.floor((total % 3600) / 60)) });
-              setShowTimeEdit(true);
-            }}
-            className="text-5xl font-mono font-bold tracking-tight tabular-nums w-full"
-            style={{ color: data.timer.status === "idle" ? COLORS.muted : COLORS.text }}
-          >
-            {formatDuration(elapsedSeconds)}
-          </button>
-          <div className="flex justify-center gap-3 mt-5">
-            {data.timer.status === "idle" && (
-              <button onClick={startTimer} className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm" style={{ background: COLORS.amber, color: "#12151A" }}>
-                <Play size={16} fill="#12151A" /> 배달 시작
-              </button>
-            )}
-            {data.timer.status === "running" && (
-              <>
-                <button onClick={pauseTimer} className="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm" style={{ background: COLORS.surfaceAlt, color: COLORS.text, border: `1px solid ${COLORS.border}` }}>
-                  <Pause size={16} /> 일시정지
-                </button>
-                <button onClick={() => setShowEndConfirm(true)} className="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm" style={{ background: COLORS.minus, color: "#fff" }}>
-                  <Square size={16} fill="#fff" /> 퇴근
-                </button>
-              </>
-            )}
-            {data.timer.status === "paused" && (
-              <>
-                <button onClick={resumeTimer} className="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm" style={{ background: COLORS.amber, color: "#12151A" }}>
-                  <Play size={16} fill="#12151A" /> 재개
-                </button>
-                <button onClick={() => setShowEndConfirm(true)} className="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm" style={{ background: COLORS.minus, color: "#fff" }}>
-                  <Square size={16} fill="#fff" /> 퇴근
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="rounded-xl p-3 mb-4 text-center" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-          <p style={{ color: COLORS.muted }} className="text-xs mb-1">오늘 총수익</p>
-          <p className="text-3xl font-bold font-mono tabular-nums mb-3">{won(totalNet)}</p>
-          <div className="pt-3" style={{ borderTop: `1px solid ${COLORS.border}` }}>
-            <p style={{ color: COLORS.muted }} className="text-xs mb-1">현재 시급</p>
-            <p className="text-xl font-bold font-mono tabular-nums">{wonFloor100(hourlyWage)}</p>
-          </div>
-        </div>
-
-        <p style={{ color: COLORS.muted }} className="text-xs uppercase tracking-wide mb-2">오늘 기록 (탭해서 수정)</p>
-        <div className="grid grid-cols-2 gap-3 mb-5">
-          {renderPlatformCard("쿠팡", COLORS.coupang, "#fff")}
-          {renderPlatformCard("배민", COLORS.baemin, "#12151A")}
-        </div>
-
-        <div className="rounded-xl p-3" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-          <div className="flex items-center justify-between mb-3">
-            <button onClick={goPrevMonth} style={{ color: COLORS.muted }}><ChevronLeft size={18} /></button>
-            <p className="text-sm font-semibold">{calY}년 {calM + 1}월</p>
-            <button onClick={goNextMonth} style={{ color: COLORS.muted }}><ChevronRight size={18} /></button>
-          </div>
-          <div className="grid grid-cols-7 gap-1 mb-1">
-            {WEEKDAYS.map((w) => <div key={w} className="text-center text-xs" style={{ color: COLORS.muted }}>{w}</div>)}
-          </div>
-          <div className="grid grid-cols-7 gap-1">
-            {cells.map((day, idx) => {
-              if (day === null) return <div key={idx} />;
-              const key = ymdKey(calY, calM, day);
-              const rec = byDate[key];
-              return (
-                <button key={idx} onClick={() => rec && setSelectedDateKey(key)}
-                        className="rounded-md py-1 px-0.5 flex flex-col items-center justify-start"
-                        style={{ background: rec ? COLORS.surfaceAlt : "transparent", border: rec ? `1px solid ${COLORS.border}` : "1px solid transparent", minHeight: "56px", cursor: rec ? "pointer" : "default" }}>
-                  <span className="text-[10px]" style={{ color: COLORS.muted }}>{day}</span>
-                  {rec && (
-                    <div className="mt-0.5 leading-tight w-full">
-                      <p className="text-[10px] font-bold text-center truncate" style={{ color: COLORS.text }}>{shortWon(rec.totalEarnings)}</p>
-                      <p className="text-[9px] text-center truncate" style={{ color: COLORS.baemin }}>배 {shortWon(rec.배민.amount)}{rec.배민.mission > 0 ? `(+${shortWon(rec.배민.mission)})` : ""}</p>
-                      <p className="text-[9px] text-center truncate" style={{ color: COLORS.coupang }}>쿠 {shortWon(rec.쿠팡.amount)}{rec.쿠팡.mission > 0 ? `(+${shortWon(rec.쿠팡.mission)})` : ""}</p>
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {saveError && <p className="text-xs text-center mt-3" style={{ color: COLORS.minus }}>저장에 실패했어요. 브라우저 저장공간을 확인해주세요.</p>}
-      </div>
-
-      {activeForm && (
-        <div className="fixed inset-0 flex items-end justify-center z-50" style={{ background: "rgba(0,0,0,0.6)" }} onClick={closeForm}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-t-2xl p-5" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold">{activeForm} 최종 값 입력</p>
-              <button onClick={closeForm} style={{ color: COLORS.muted }}><X size={18} /></button>
-            </div>
-
-            <label style={{ color: COLORS.muted }} className="text-xs">건수</label>
-            <div className="flex items-center gap-2 mt-1 mb-3">
-              <button onClick={() => stepCount(-1)} className="w-11 h-11 rounded-lg flex items-center justify-center" style={{ background: COLORS.surfaceAlt, border: `1px solid ${COLORS.border}`, color: COLORS.text }}>
-                <MinusIcon size={18} />
-              </button>
-              <input type="number" inputMode="numeric" value={form.count} onChange={(e) => setForm((f) => ({ ...f, count: e.target.value }))}
-                     className="flex-1 text-center rounded-lg px-3 py-3 text-lg font-mono font-bold"
-                     style={{ background: COLORS.bg, color: COLORS.text, border: `1px solid ${COLORS.border}` }} />
-              <button onClick={() => stepCount(1)} className="w-11 h-11 rounded-lg flex items-center justify-center" style={{ background: COLORS.surfaceAlt, border: `1px solid ${COLORS.border}`, color: COLORS.text }}>
-                <Plus size={18} />
-              </button>
-            </div>
-
-            <label style={{ color: COLORS.muted }} className="text-xs">금액</label>
-            <input type="number" inputMode="numeric" value={form.amount}
-                   onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}
-                   onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submitEntry(); } }}
-                   enterKeyHint="done" autoFocus
-                   className="w-full mt-1 mb-3 rounded-lg px-3 py-3 text-lg font-mono font-bold"
-                   style={{ background: COLORS.bg, color: COLORS.text, border: `1px solid ${COLORS.border}` }} placeholder="0" />
-
-            <button onClick={submitEntry} className="w-full py-3 rounded-xl text-sm font-bold mb-3" style={{ background: COLORS.amber, color: "#12151A" }}>저장</button>
-
-            <div className="flex gap-2 mb-2">
-              {!showMission && (
-                <button onClick={() => setShowMission(true)} className="flex-1 py-2 rounded-lg text-xs font-semibold" style={{ background: COLORS.surfaceAlt, color: COLORS.muted, border: `1px dashed ${COLORS.border}` }}>+ 미션 입력</button>
-              )}
-              {!showMinus && (
-                <button onClick={() => setShowMinus(true)} className="flex-1 py-2 rounded-lg text-xs font-semibold" style={{ background: COLORS.surfaceAlt, color: COLORS.minus, border: `1px dashed ${COLORS.minus}` }}>+ 마이너스 입력</button>
-              )}
-            </div>
-
-            {showMission && (
-              <div className="mb-3">
-                <label style={{ color: COLORS.muted }} className="text-xs">미션</label>
-                <input type="number" inputMode="numeric" value={form.mission} onChange={(e) => setForm((f) => ({ ...f, mission: e.target.value }))}
-                       className="w-full mt-1 rounded-lg px-3 py-2 text-sm font-mono" style={{ background: COLORS.bg, color: COLORS.text, border: `1px solid ${COLORS.border}` }} placeholder="0" />
-              </div>
-            )}
-            {showMinus && (
-              <div className="mb-1">
-                <label style={{ color: COLORS.minus }} className="text-xs">마이너스</label>
-                <input type="number" inputMode="numeric" value={form.minus} onChange={(e) => setForm((f) => ({ ...f, minus: e.target.value }))}
-                       className="w-full mt-1 rounded-lg px-3 py-2 text-sm font-mono" style={{ background: COLORS.bg, color: COLORS.text, border: `1px solid ${COLORS.minus}` }} placeholder="0" />
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {showTimeEdit && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 p-6" style={{ background: "rgba(0,0,0,0.6)" }} onClick={() => setShowTimeEdit(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-2xl p-5" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold">근무 시간 수정</p>
-              <button onClick={() => setShowTimeEdit(false)} style={{ color: COLORS.muted }}><X size={18} /></button>
-            </div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="flex-1">
-                <label style={{ color: COLORS.muted }} className="text-xs">시</label>
-                <input type="number" inputMode="numeric" value={timeEditForm.h} onChange={(e) => setTimeEditForm((f) => ({ ...f, h: e.target.value }))}
-                       className="w-full mt-1 text-center rounded-lg px-3 py-3 text-lg font-mono font-bold" style={{ background: COLORS.bg, color: COLORS.text, border: `1px solid ${COLORS.border}` }} />
-              </div>
-              <span className="text-xl font-bold mt-4" style={{ color: COLORS.muted }}>:</span>
-              <div className="flex-1">
-                <label style={{ color: COLORS.muted }} className="text-xs">분</label>
-                <input type="number" inputMode="numeric" value={timeEditForm.m} onChange={(e) => setTimeEditForm((f) => ({ ...f, m: e.target.value }))}
-                       className="w-full mt-1 text-center rounded-lg px-3 py-3 text-lg font-mono font-bold" style={{ background: COLORS.bg, color: COLORS.text, border: `1px solid ${COLORS.border}` }} />
-              </div>
-            </div>
-            <button onClick={submitTimeEdit} className="w-full py-3 rounded-xl text-sm font-bold" style={{ background: COLORS.amber, color: "#12151A" }}>저장</button>
-          </div>
-        </div>
-      )}
-
-      {showEndConfirm && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 p-6" style={{ background: "rgba(0,0,0,0.6)" }} onClick={() => setShowEndConfirm(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-2xl p-5 text-center" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-            <p className="text-base font-bold mb-2">진짜 시마이입니까?</p>
-            <p className="text-sm mb-5" style={{ color: COLORS.muted }}>쉬고 나올 거면 일시정지를 누르세요</p>
-            <div className="flex gap-2">
-              <button onClick={() => setShowEndConfirm(false)} className="flex-1 py-3 rounded-xl text-sm font-semibold" style={{ background: COLORS.surfaceAlt, color: COLORS.text, border: `1px solid ${COLORS.border}` }}>취소</button>
-              <button onClick={confirmEndShift} className="flex-1 py-3 rounded-xl text-sm font-bold" style={{ background: COLORS.minus, color: "#fff" }}>네, 퇴근할게요</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {selectedDay && (
-        <div className="fixed inset-0 flex items-end justify-center z-50" style={{ background: "rgba(0,0,0,0.6)" }} onClick={() => setSelectedDateKey(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-t-2xl p-5" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold">{businessDateLabel(selectedDateKey)} 상세</p>
-              <button onClick={() => setSelectedDateKey(null)} style={{ color: COLORS.muted }}><X size={18} /></button>
-            </div>
-            <div className="text-center mb-4">
-              <p style={{ color: COLORS.muted }} className="text-xs mb-1">총수익</p>
-              <p className="text-4xl font-bold font-mono tabular-nums">{won(selectedDay.totalEarnings)}</p>
-            </div>
-            <div className="flex items-center justify-between mb-4 px-2">
-              <div className="text-center flex-1">
-                <p style={{ color: COLORS.muted }} className="text-xs mb-1">시급</p>
-                <p className="text-lg font-bold font-mono tabular-nums">{wonFloor100(selectedDay.durationSeconds > 0 ? selectedDay.totalEarnings / (selectedDay.durationSeconds / 3600) : 0)}</p>
-              </div>
-              <div className="text-center flex-1">
-                <p style={{ color: COLORS.muted }} className="text-xs mb-1">일한시간</p>
-                <p className="text-lg font-bold font-mono tabular-nums">{formatDuration(selectedDay.durationSeconds)}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg p-3" style={{ background: COLORS.surfaceAlt, border: `1px solid ${COLORS.border}` }}>
-                <p className="text-xs font-bold px-2 py-1 rounded inline-block mb-2" style={{ background: COLORS.baemin, color: "#12151A" }}>배민</p>
-                <div className="flex flex-col gap-1 text-xs font-mono">
-                  <div className="flex items-center justify-between"><span style={{ color: COLORS.muted }}>수익</span><span>{won(selectedDay.배민.amount)}</span></div>
-                  <div className="flex items-center justify-between"><span style={{ color: COLORS.muted }}>미션</span><span>{won(selectedDay.배민.mission)}</span></div>
-                  <div className="flex items-center justify-between pt-1 mt-1" style={{ borderTop: `1px solid ${COLORS.border}` }}>
-                    <span style={{ color: COLORS.muted }}>평균단가</span>
-                    <span className="font-bold" style={{ color: COLORS.baemin }}>{won(selectedDay.배민.count > 0 ? selectedDay.배민.amount / selectedDay.배민.count : 0)}</span>
-                  </div>
-                </div>
-              </div>
-              <div className="rounded-lg p-3" style={{ background: COLORS.surfaceAlt, border: `1px solid ${COLORS.border}` }}>
-                <p className="text-xs font-bold px-2 py-1 rounded inline-block mb-2" style={{ background: COLORS.coupang, color: "#fff" }}>쿠팡</p>
-                <div className="flex flex-col gap-1 text-xs font-mono">
-                  <div className="flex items-center justify-between"><span style={{ color: COLORS.muted }}>수익</span><span>{won(selectedDay.쿠팡.amount)}</span></div>
-                  <div className="flex items-center justify-between"><span style={{ color: COLORS.muted }}>미션</span><span>{won(selectedDay.쿠팡.mission)}</span></div>
-                  <div className="flex items-center justify-between pt-1 mt-1" style={{ borderTop: `1px solid ${COLORS.border}` }}>
-                    <span style={{ color: COLORS.muted }}>평균단가</span>
-                    <span className="font-bold" style={{ color: COLORS.coupang }}>{won(selectedDay.쿠팡.count > 0 ? selectedDay.쿠팡.amount / selectedDay.쿠팡.count : 0)}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      minHeight: "100%"
+    },
+    className: "w-full font-sans p-4 pb-10"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-md mx-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between mb-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs tracking-wide uppercase"
+  }, "오늘의 근무"), /*#__PURE__*/React.createElement("h1", {
+    className: "text-lg font-bold tracking-tight"
+  }, "암딸의 일기장")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-2 h-2 rounded-full",
+    style: {
+      background: statusColor,
+      boxShadow: data.timer.status === "running" ? `0 0 8px ${COLORS.amber}` : "none"
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs"
+  }, statusLabel))), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-2xl p-6 mb-4 text-center",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${statusColor}`
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const total = Math.floor(elapsedSeconds);
+      setTimeEditForm({
+        h: String(Math.floor(total / 3600)),
+        m: String(Math.floor(total % 3600 / 60))
+      });
+      setShowTimeEdit(true);
+    },
+    className: "text-5xl font-mono font-bold tracking-tight tabular-nums w-full",
+    style: {
+      color: data.timer.status === "idle" ? COLORS.muted : COLORS.text
+    }
+  }, formatDuration(elapsedSeconds)), /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-center gap-3 mt-5"
+  }, data.timer.status === "idle" && /*#__PURE__*/React.createElement("button", {
+    onClick: startTimer,
+    className: "flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm",
+    style: {
+      background: COLORS.amber,
+      color: "#12151A"
+    }
+  }, /*#__PURE__*/React.createElement(Play, {
+    size: 16,
+    fill: "#12151A"
+  }), " 배달 시작"), data.timer.status === "running" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: pauseTimer,
+    className: "flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm",
+    style: {
+      background: COLORS.surfaceAlt,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement(Pause, {
+    size: 16
+  }), " 일시정지"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowEndConfirm(true),
+    className: "flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm",
+    style: {
+      background: COLORS.minus,
+      color: "#fff"
+    }
+  }, /*#__PURE__*/React.createElement(Square, {
+    size: 16,
+    fill: "#fff"
+  }), " 퇴근")), data.timer.status === "paused" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: resumeTimer,
+    className: "flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm",
+    style: {
+      background: COLORS.amber,
+      color: "#12151A"
+    }
+  }, /*#__PURE__*/React.createElement(Play, {
+    size: 16,
+    fill: "#12151A"
+  }), " 재개"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowEndConfirm(true),
+    className: "flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm",
+    style: {
+      background: COLORS.minus,
+      color: "#fff"
+    }
+  }, /*#__PURE__*/React.createElement(Square, {
+    size: 16,
+    fill: "#fff"
+  }), " 퇴근")))), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-xl p-3 mb-4 text-center",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs mb-1"
+  }, "오늘 총수익"), /*#__PURE__*/React.createElement("p", {
+    className: "text-3xl font-bold font-mono tabular-nums mb-3"
+  }, won(totalNet)), /*#__PURE__*/React.createElement("div", {
+    className: "pt-3",
+    style: {
+      borderTop: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs mb-1"
+  }, "현재 시급"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xl font-bold font-mono tabular-nums"
+  }, wonFloor100(hourlyWage)))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs uppercase tracking-wide mb-2"
+  }, "오늘 기록 (탭해서 수정)"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-3 mb-5"
+  }, renderPlatformCard("쿠팡", COLORS.coupang, "#fff"), renderPlatformCard("배민", COLORS.baemin, "#12151A")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-xl p-3",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between mb-3"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: goPrevMonth,
+    style: {
+      color: COLORS.muted
+    }
+  }, /*#__PURE__*/React.createElement(ChevronLeft, {
+    size: 18
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm font-semibold"
+  }, calY, "년 ", calM + 1, "월"), /*#__PURE__*/React.createElement("button", {
+    onClick: goNextMonth,
+    style: {
+      color: COLORS.muted
+    }
+  }, /*#__PURE__*/React.createElement(ChevronRight, {
+    size: 18
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-7 gap-1 mb-1"
+  }, WEEKDAYS.map(w => /*#__PURE__*/React.createElement("div", {
+    key: w,
+    className: "text-center text-xs",
+    style: {
+      color: COLORS.muted
+    }
+  }, w))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-7 gap-1"
+  }, cells.map((day, idx) => {
+    if (day === null) return /*#__PURE__*/React.createElement("div", {
+      key: idx
+    });
+    const key = ymdKey(calY, calM, day);
+    const rec = byDate[key];
+    return /*#__PURE__*/React.createElement("button", {
+      key: idx,
+      onClick: () => rec && setSelectedDateKey(key),
+      className: "rounded-md py-1 px-0.5 flex flex-col items-center justify-start",
+      style: {
+        background: rec ? COLORS.surfaceAlt : "transparent",
+        border: rec ? `1px solid ${COLORS.border}` : "1px solid transparent",
+        minHeight: "56px",
+        cursor: rec ? "pointer" : "default"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px]",
+      style: {
+        color: COLORS.muted
+      }
+    }, day), rec && /*#__PURE__*/React.createElement("div", {
+      className: "mt-0.5 leading-tight w-full"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-[10px] font-bold text-center truncate",
+      style: {
+        color: COLORS.text
+      }
+    }, shortWon(rec.totalEarnings)), /*#__PURE__*/React.createElement("p", {
+      className: "text-[9px] text-center truncate",
+      style: {
+        color: COLORS.baemin
+      }
+    }, "배 ", shortWon(rec.배민.amount), rec.배민.mission > 0 ? `(+${shortWon(rec.배민.mission)})` : ""), /*#__PURE__*/React.createElement("p", {
+      className: "text-[9px] text-center truncate",
+      style: {
+        color: COLORS.coupang
+      }
+    }, "쿠 ", shortWon(rec.쿠팡.amount), rec.쿠팡.mission > 0 ? `(+${shortWon(rec.쿠팡.mission)})` : "")));
+  }))), saveError && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-center mt-3",
+    style: {
+      color: COLORS.minus
+    }
+  }, "저장에 실패했어요. 브라우저 저장공간을 확인해주세요.")), activeForm && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 flex items-end justify-center z-50",
+    style: {
+      background: "rgba(0,0,0,0.6)"
+    },
+    onClick: closeForm
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: e => e.stopPropagation(),
+    className: "w-full max-w-md rounded-t-2xl p-5",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between mb-4"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm font-semibold"
+  }, activeForm, " 최종 값 입력"), /*#__PURE__*/React.createElement("button", {
+    onClick: closeForm,
+    style: {
+      color: COLORS.muted
+    }
+  }, /*#__PURE__*/React.createElement(X, {
+    size: 18
+  }))), /*#__PURE__*/React.createElement("label", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs"
+  }, "건수"), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 mt-1 mb-3"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => stepCount(-1),
+    className: "w-11 h-11 rounded-lg flex items-center justify-center",
+    style: {
+      background: COLORS.surfaceAlt,
+      border: `1px solid ${COLORS.border}`,
+      color: COLORS.text
+    }
+  }, /*#__PURE__*/React.createElement(MinusIcon, {
+    size: 18
+  })), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "numeric",
+    value: form.count,
+    onChange: e => setForm(f => ({
+      ...f,
+      count: e.target.value
+    })),
+    className: "flex-1 text-center rounded-lg px-3 py-3 text-lg font-mono font-bold",
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: () => stepCount(1),
+    className: "w-11 h-11 rounded-lg flex items-center justify-center",
+    style: {
+      background: COLORS.surfaceAlt,
+      border: `1px solid ${COLORS.border}`,
+      color: COLORS.text
+    }
+  }, /*#__PURE__*/React.createElement(Plus, {
+    size: 18
+  }))), /*#__PURE__*/React.createElement("label", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs"
+  }, "금액"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "numeric",
+    value: form.amount,
+    onChange: e => setForm(f => ({
+      ...f,
+      amount: e.target.value
+    })),
+    onKeyDown: e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitEntry();
+      }
+    },
+    enterKeyHint: "done",
+    autoFocus: true,
+    className: "w-full mt-1 mb-3 rounded-lg px-3 py-3 text-lg font-mono font-bold",
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    },
+    placeholder: "0"
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: submitEntry,
+    className: "w-full py-3 rounded-xl text-sm font-bold mb-3",
+    style: {
+      background: COLORS.amber,
+      color: "#12151A"
+    }
+  }, "저장"), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-2 mb-2"
+  }, !showMission && /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowMission(true),
+    className: "flex-1 py-2 rounded-lg text-xs font-semibold",
+    style: {
+      background: COLORS.surfaceAlt,
+      color: COLORS.muted,
+      border: `1px dashed ${COLORS.border}`
+    }
+  }, "+ 미션 입력"), !showMinus && /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowMinus(true),
+    className: "flex-1 py-2 rounded-lg text-xs font-semibold",
+    style: {
+      background: COLORS.surfaceAlt,
+      color: COLORS.minus,
+      border: `1px dashed ${COLORS.minus}`
+    }
+  }, "+ 마이너스 입력")), showMission && /*#__PURE__*/React.createElement("div", {
+    className: "mb-3"
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs"
+  }, "미션"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "numeric",
+    value: form.mission,
+    onChange: e => setForm(f => ({
+      ...f,
+      mission: e.target.value
+    })),
+    className: "w-full mt-1 rounded-lg px-3 py-2 text-sm font-mono",
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    },
+    placeholder: "0"
+  })), showMinus && /*#__PURE__*/React.createElement("div", {
+    className: "mb-1"
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      color: COLORS.minus
+    },
+    className: "text-xs"
+  }, "마이너스"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "numeric",
+    value: form.minus,
+    onChange: e => setForm(f => ({
+      ...f,
+      minus: e.target.value
+    })),
+    className: "w-full mt-1 rounded-lg px-3 py-2 text-sm font-mono",
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.minus}`
+    },
+    placeholder: "0"
+  })))), showTimeEdit && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 flex items-center justify-center z-50 p-6",
+    style: {
+      background: "rgba(0,0,0,0.6)"
+    },
+    onClick: () => setShowTimeEdit(false)
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: e => e.stopPropagation(),
+    className: "w-full max-w-sm rounded-2xl p-5",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between mb-4"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm font-semibold"
+  }, "근무 시간 수정"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowTimeEdit(false),
+    style: {
+      color: COLORS.muted
+    }
+  }, /*#__PURE__*/React.createElement(X, {
+    size: 18
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex-1"
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs"
+  }, "시"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "numeric",
+    value: timeEditForm.h,
+    onChange: e => setTimeEditForm(f => ({
+      ...f,
+      h: e.target.value
+    })),
+    className: "w-full mt-1 text-center rounded-lg px-3 py-3 text-lg font-mono font-bold",
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "text-xl font-bold mt-4",
+    style: {
+      color: COLORS.muted
+    }
+  }, ":"), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1"
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs"
+  }, "분"), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    inputMode: "numeric",
+    value: timeEditForm.m,
+    onChange: e => setTimeEditForm(f => ({
+      ...f,
+      m: e.target.value
+    })),
+    className: "w-full mt-1 text-center rounded-lg px-3 py-3 text-lg font-mono font-bold",
+    style: {
+      background: COLORS.bg,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    }
+  }))), /*#__PURE__*/React.createElement("button", {
+    onClick: submitTimeEdit,
+    className: "w-full py-3 rounded-xl text-sm font-bold",
+    style: {
+      background: COLORS.amber,
+      color: "#12151A"
+    }
+  }, "저장"))), showEndConfirm && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 flex items-center justify-center z-50 p-6",
+    style: {
+      background: "rgba(0,0,0,0.6)"
+    },
+    onClick: () => setShowEndConfirm(false)
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: e => e.stopPropagation(),
+    className: "w-full max-w-sm rounded-2xl p-5 text-center",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-base font-bold mb-2"
+  }, "진짜 시마이입니까?"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm mb-5",
+    style: {
+      color: COLORS.muted
+    }
+  }, "쉬고 나올 거면 일시정지를 누르세요"), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShowEndConfirm(false),
+    className: "flex-1 py-3 rounded-xl text-sm font-semibold",
+    style: {
+      background: COLORS.surfaceAlt,
+      color: COLORS.text,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, "취소"), /*#__PURE__*/React.createElement("button", {
+    onClick: confirmEndShift,
+    className: "flex-1 py-3 rounded-xl text-sm font-bold",
+    style: {
+      background: COLORS.minus,
+      color: "#fff"
+    }
+  }, "네, 퇴근할게요")))), selectedDay && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 flex items-end justify-center z-50",
+    style: {
+      background: "rgba(0,0,0,0.6)"
+    },
+    onClick: () => setSelectedDateKey(null)
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: e => e.stopPropagation(),
+    className: "w-full max-w-md rounded-t-2xl p-5",
+    style: {
+      background: COLORS.surface,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between mb-4"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm font-semibold"
+  }, businessDateLabel(selectedDateKey), " 상세"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setSelectedDateKey(null),
+    style: {
+      color: COLORS.muted
+    }
+  }, /*#__PURE__*/React.createElement(X, {
+    size: 18
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "text-center mb-4"
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs mb-1"
+  }, "총수익"), /*#__PURE__*/React.createElement("p", {
+    className: "text-4xl font-bold font-mono tabular-nums"
+  }, won(selectedDay.totalEarnings))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between mb-4 px-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-center flex-1"
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs mb-1"
+  }, "시급"), /*#__PURE__*/React.createElement("p", {
+    className: "text-lg font-bold font-mono tabular-nums"
+  }, wonFloor100(selectedDay.durationSeconds > 0 ? selectedDay.totalEarnings / (selectedDay.durationSeconds / 3600) : 0))), /*#__PURE__*/React.createElement("div", {
+    className: "text-center flex-1"
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: COLORS.muted
+    },
+    className: "text-xs mb-1"
+  }, "일한시간"), /*#__PURE__*/React.createElement("p", {
+    className: "text-lg font-bold font-mono tabular-nums"
+  }, formatDuration(selectedDay.durationSeconds)))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-lg p-3",
+    style: {
+      background: COLORS.surfaceAlt,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs font-bold px-2 py-1 rounded inline-block mb-2",
+    style: {
+      background: COLORS.baemin,
+      color: "#12151A"
+    }
+  }, "배민"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col gap-1 text-xs font-mono"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    }
+  }, "수익"), /*#__PURE__*/React.createElement("span", null, won(selectedDay.배민.amount))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    }
+  }, "미션"), /*#__PURE__*/React.createElement("span", null, won(selectedDay.배민.mission))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between pt-1 mt-1",
+    style: {
+      borderTop: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    }
+  }, "평균단가"), /*#__PURE__*/React.createElement("span", {
+    className: "font-bold",
+    style: {
+      color: COLORS.baemin
+    }
+  }, won(selectedDay.배민.count > 0 ? selectedDay.배민.amount / selectedDay.배민.count : 0))))), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-lg p-3",
+    style: {
+      background: COLORS.surfaceAlt,
+      border: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs font-bold px-2 py-1 rounded inline-block mb-2",
+    style: {
+      background: COLORS.coupang,
+      color: "#fff"
+    }
+  }, "쿠팡"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col gap-1 text-xs font-mono"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    }
+  }, "수익"), /*#__PURE__*/React.createElement("span", null, won(selectedDay.쿠팡.amount))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    }
+  }, "미션"), /*#__PURE__*/React.createElement("span", null, won(selectedDay.쿠팡.mission))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between pt-1 mt-1",
+    style: {
+      borderTop: `1px solid ${COLORS.border}`
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: COLORS.muted
+    }
+  }, "평균단가"), /*#__PURE__*/React.createElement("span", {
+    className: "font-bold",
+    style: {
+      color: COLORS.coupang
+    }
+  }, won(selectedDay.쿠팡.count > 0 ? selectedDay.쿠팡.amount / selectedDay.쿠팡.count : 0)))))))));
 }
-
-ReactDOM.createRoot(document.getElementById("root")).render(<DeliveryTracker />);
+ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(DeliveryTracker, null));
 </script>
 
 <script>
